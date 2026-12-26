@@ -338,11 +338,23 @@ export const styles = {
     marginBottom: '0',
     paddingLeft: '2em',
   },
-  '.prose ol ol,\n.prose ul ol': {
+  '.prose :where(ol:not([type]))': {
+    listStyleType: 'decimal',
+  },
+  '.prose :where(ol, ul) :where(ol:not([type]))': {
     listStyleType: 'lower-roman',
   },
-  '.prose ul ul ol,\n.prose ul ol ol,\n.prose ol ul ol,\n.prose ol ol ol': {
+  '.prose :where(ol, ul) :where(ol, ul) :where(ol:not([type]))': {
     listStyleType: 'lower-alpha',
+  },
+  '.prose :where(ul:not([type]))': {
+    listStyleType: 'disc',
+  },
+  '.prose :where(ol, ul, menu, dir) :where(ul:not([type]))': {
+    listStyleType: 'circle',
+  },
+  '.prose :where(ol, ul, menu, dir) :where(ol, ul, menu, dir) :where(ul:not([type]))': {
+    listStyleType: 'square',
   },
   '.prose dd': { marginLeft: '0' },
   '.prose tt,\n.prose code,\n.prose samp': {
@@ -413,16 +425,22 @@ export const styles = {
     paddingBottom: '0',
     borderBottom: '0',
   },
+  '.prose :where(ol[type], ul[type])': { listStyleType: 'revert' },
+  '.prose :where(ol[type="a"])': { listStyleType: 'lower-alpha' },
+  '.prose :where(ol[type="i"])': { listStyleType: 'lower-roman' },
+  '.prose :where(ol[type="a" s])': { listStyleType: 'lower-alpha' },
+  '.prose :where(ol[type="A" s])': { listStyleType: 'upper-alpha' },
+  '.prose :where(ol[type="i" s])': { listStyleType: 'lower-roman' },
+  '.prose :where(ol[type="I" s])': { listStyleType: 'upper-roman' },
+  '.prose :where(ol[type="1"])': { listStyleType: 'decimal' },
+  '.prose :where(ul[type="disc" i])': { listStyleType: 'disc' },
+  '.prose :where(ul[type="circle" i])': { listStyleType: 'circle' },
+  '.prose :where(ul[type="square" i])': { listStyleType: 'square' },
+  '.prose :where(div>ol:not([type]))': { listStyleType: 'decimal' },
   '.prose ul.no-list,\n.prose ol.no-list': {
     padding: '0',
     listStyleType: 'none',
   },
-  '.prose ol[type="a s"]': { listStyleType: 'lower-alpha' },
-  '.prose ol[type="A s"]': { listStyleType: 'upper-alpha' },
-  '.prose ol[type="i s"]': { listStyleType: 'lower-roman' },
-  '.prose ol[type="I s"]': { listStyleType: 'upper-roman' },
-  '.prose ol[type="1"]': { listStyleType: 'decimal' },
-  '.prose div>ol:not([type])': { listStyleType: 'decimal' },
   '.prose ul ul,\n.prose ul ol,\n.prose ol ol,\n.prose ol ul': {
     marginTop: '0',
     marginBottom: '0',
